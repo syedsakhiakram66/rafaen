@@ -262,3 +262,197 @@ body {
   #admin-trigger { bottom: calc(20px + env(safe-area-inset-bottom)); left: calc(20px + env(safe-area-inset-left)); }
   #toast         { bottom: calc(32px + env(safe-area-inset-bottom)); }
 }
+/* ── Instagram DM FAB ── */
+.ig-fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(214, 36, 159, 0.5);
+  border: none;
+  cursor: none;
+  will-change: transform;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+}
+.ig-fab:hover {
+  transform: scale(1.13) translateY(-3px);
+  box-shadow: 0 14px 40px rgba(214, 36, 159, 0.65);
+}
+.ig-fab svg { width: 28px; height: 28px; fill: #fff; }
+
+@media (max-width: 768px) {
+  .ig-fab { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+}
+
+/* ── DM Modal ── */
+.dm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.dm-overlay--open {
+  opacity: 1;
+  pointer-events: all;
+}
+.dm-box {
+  background: #0e0c16;
+  border: 1px solid rgba(196, 169, 110, 0.2);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  padding: 36px 32px;
+  position: relative;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.28s var(--ease-expo);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+}
+.dm-overlay--open .dm-box { transform: none; }
+.dm-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: rgba(196, 169, 110, 0.4);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.dm-close:hover { color: var(--gold-mid); }
+.dm-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.15em;
+  color: var(--gold-mid);
+  margin-bottom: 6px;
+}
+.dm-sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(196, 169, 110, 0.55);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.dm-steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.dm-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(196, 169, 110, 0.05);
+  border: 1px solid rgba(196, 169, 110, 0.08);
+  border-radius: 8px;
+  font-size: 11px;
+  color: rgba(196, 169, 110, 0.7);
+  font-family: var(--font-sans);
+}
+.dm-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold-mid);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dm-msg {
+  width: 100%;
+  min-height: 200px;
+  padding: 14px 16px;
+  background: rgba(5, 4, 10, 0.7);
+  border: 1px solid rgba(196, 169, 110, 0.12);
+  border-radius: 8px;
+  color: #d8d0c0;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.dm-msg:focus { border-color: rgba(196, 169, 110, 0.3); }
+.dm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.dm-copy-btn {
+  flex: 1;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-mid));
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+.dm-copy-btn:hover { box-shadow: 0 0 40px rgba(196, 169, 110, 0.4); transform: translateY(-1px); }
+.dm-copy-btn--copied { background: linear-gradient(135deg, #1a7a3a, #25a85a); color: #fff; }
+.dm-open-btn {
+  flex: 1;
+  padding: 14px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.25s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.dm-open-btn:hover { box-shadow: 0 0 40px rgba(214, 36, 159, 0.45); transform: translateY(-1px); }
+
+/* Light theme overrides for DM modal */
+[data-theme="light"] .dm-box {
+  background: #f9f6ef;
+  border-color: rgba(139, 107, 14, 0.2);
+}
+[data-theme="light"] .dm-step {
+  background: rgba(139, 107, 14, 0.06);
+  border-color: rgba(139, 107, 14, 0.1);
+  color: rgba(90, 62, 5, 0.75);
+}
+[data-theme="light"] .dm-msg {
+  background: rgba(242, 237, 226, 0.9);
+  color: #333;
+  border-color: rgba(139, 107, 14, 0.15);
+}

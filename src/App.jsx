@@ -15,6 +15,7 @@ import Testimonials  from './components/Testimonials';
 import Newsletter    from './components/Newsletter';
 import Contact       from './components/Contact';
 import Footer        from './components/Footer';
+import InstagramDM, { useInstagramDM } from './components/InstagramDM';
 
 import { MARQUEE_1, MARQUEE_2 } from './data';
 
@@ -23,6 +24,7 @@ export default function App() {
   const { cart, add, remove, total, count } = useCart();
   const { msg, visible, show: showToast } = useToast();
   const [cartOpen, setCartOpen] = useState(false);
+  const dmState = useInstagramDM();
 
   const handleAddToCart = useCallback((name, price, img) => {
     add(name, price, img);
@@ -59,7 +61,7 @@ export default function App() {
       <main>
         <Hero />
         <Marquee items={MARQUEE_1} dot="✦" />
-        <Collections onAddToCart={handleAddToCart} />
+        <Collections onAddToCart={handleAddToCart} onOrderViaIG={dmState.openModal} />
         <FullBleed />
         <Philosophy />
         <Gallery />
@@ -70,6 +72,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <InstagramDM dmState={dmState} />
     </>
   );
 }
